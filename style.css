@@ -1,0 +1,219 @@
+/* Ensure the body takes up the full screen and removes default margins */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Prevents awkward page scrolling */
+    font-family: Arial, Helvetica, sans-serif; 
+    color: #333333; /* Dark gray text color for better readability */
+}
+
+/* The flexbox parent wrapper that forces side-by-side layout */
+.layout-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 100vh;
+}
+
+/* Styles for your Biodata panel on the left */
+#Biodata {
+    width: 320px;
+    min-width: 300px;
+    height: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+
+    /* futuristic dark glass style */
+    background: rgba(15, 18, 30, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    color: #ffffff;
+
+    border-right: 1px solid rgba(0, 229, 255, 0.25);
+
+    overflow-y: auto;
+
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+}
+
+/* Typography styles for your Biodata headers & details */
+#Biodata h2 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 20px;
+
+    color: #00e5ff;
+    letter-spacing: 2px;
+
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.7);
+}
+
+#Biodata p {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 229, 255, 0.15);
+
+    padding: 10px;
+    border-radius: 8px;
+
+    margin: 10px 0;
+
+    font-size: 13px;
+
+    transition: 0.2s;
+}
+
+#Biodata p:hover {
+    transform: translateX(5px);
+    background: rgba(0, 229, 255, 0.08);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.25);
+}
+
+/* Styles for your WebGL viewport area on the right */
+#canvas-container {
+    flex: 1;              /* Automatically stretches to fill the rest of the screen width */
+    height: 100%;
+    background-color: #000000; /* Matches your WebGL background context */
+    position: relative;
+}
+
+/* Ensures the canvas behaves inside the container */
+#canvas-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+#guide {
+    width: 320px;
+    min-width: 300px;
+    height: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+
+    /* futuristic glass effect */
+    background: rgba(10, 15, 25, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    color: #00e5ff;
+
+    border-left: 1px solid rgba(0, 229, 255, 0.3);
+
+    overflow-y: auto;
+
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+
+    position: relative;
+}
+
+/* glowing title */
+#guide h2 {
+    text-align: center;
+    color: #00e5ff;
+    margin-top: 0;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+
+    text-shadow: 0 0 10px #00e5ff;
+}
+
+/* instruction blocks like buttons */
+#guide p {
+    background: rgba(0, 229, 255, 0.08);
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    padding: 10px;
+    border-radius: 8px;
+
+    margin: 10px 0;
+
+    font-size: 13px;
+
+    transition: 0.2s;
+}
+
+/* hover effect (interactive feel) */
+#guide p:hover {
+    transform: translateX(5px);
+    background: rgba(0, 229, 255, 0.15);
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
+}
+
+/* scrollbar futuristic */
+#guide::-webkit-scrollbar {
+    width: 6px;
+}
+
+#guide::-webkit-scrollbar-thumb {
+    background: #00e5ff;
+    border-radius: 10px;
+}
+
+#guide {
+    animation: glowPulse 3s infinite alternate;
+}
+
+@keyframes glowPulse {
+    0% {
+        box-shadow: inset 0 0 10px rgba(0, 229, 255, 0.1);
+    }
+    100% {
+        box-shadow: inset 0 0 25px rgba(0, 229, 255, 0.25);
+    }
+}
+
+/* =========================
+   FUTURISTIC LIL-GUI STYLE
+========================= */
+
+/* GUI container */
+.lil-gui {
+    --background-color: rgba(10, 15, 25, 0.85);
+    --widget-color: rgba(0, 229, 255, 0.15);
+    --hover-color: rgba(0, 229, 255, 0.25);
+    --focus-color: rgba(0, 229, 255, 0.4);
+    --text-color: #00e5ff;
+
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+
+    border: 1px solid rgba(0, 229, 255, 0.3);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.15);
+}
+
+/* Title bar */
+.lil-gui .title {
+    background: rgba(0, 229, 255, 0.1);
+    color: #00e5ff;
+    text-shadow: 0 0 8px #00e5ff;
+}
+
+/* Folder headers */
+.lil-gui .folder > .title {
+    color: #00e5ff;
+    letter-spacing: 1px;
+}
+
+/* Sliders */
+.lil-gui .widget {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+}
+
+/* Buttons */
+.lil-gui button {
+    background: rgba(0, 229, 255, 0.15);
+    color: #00e5ff;
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    transition: 0.2s;
+}
+
+.lil-gui button:hover {
+    background: rgba(0, 229, 255, 0.3);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+}
